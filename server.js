@@ -792,6 +792,7 @@ wss.on('connection', (ws, req) => {
         try {
             const msg = JSON.parse(data);
             if (msg.type === 'auth') {
+                if (userId) return; // Already authenticated; reject re-authentication attempt.
                 const user = usersByToken.get(msg.token);
                 if (user) {
                     userId = user.id;
